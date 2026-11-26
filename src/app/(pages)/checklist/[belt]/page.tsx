@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Requirements } from "./requirements";
-import PrearrangedSparring from "./prearranged-sparring";
+import PrearrangedSparring from "./prearranged-sparring/routine";
 
 export default function GradingChecklist({ params }: { params: Promise<{ belt: string }> }) {
     return (

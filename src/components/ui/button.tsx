@@ -55,6 +55,8 @@ function Button({
   )
 }
 
+export type ButtonProps = React.ComponentProps<typeof Button> & VariantProps<typeof buttonVariants>; 
+
 type BeltButtonProps = Omit<ButtonPrimitive.Props & VariantProps<typeof buttonVariants>, "variant"> & {
     belt: BeltColour;
     variant?: "default" | "secondary" | "outline";
@@ -62,7 +64,7 @@ type BeltButtonProps = Omit<ButtonPrimitive.Props & VariantProps<typeof buttonVa
 
 const beltColorsDefault: Record<BeltColour, string> = {
     white: "bg-white text-black hover:bg-white/80 border border-black/20",
-    yellow: "bg-yellow-400 text-primary hover:bg-yellow-400/80",
+    yellow: "bg-yellow-400 text-black hover:bg-yellow-400/80",
     green: "bg-green-600 text-white hover:bg-green-600/80",
     blue: "bg-blue-600 text-white hover:bg-blue-600/80",
     red: "bg-red-600 text-white hover:bg-red-600/80",

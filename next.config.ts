@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-    allowedDevOrigins: ["localhost", "reports.pinea.dev"],
+    allowedDevOrigins: ["localhost", "reports.pinea.dev", "pinea-mini.local"],
     cacheComponents: true,
     partialPrefetching: true,
     reactCompiler: true,
