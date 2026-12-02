@@ -31,8 +31,10 @@ export function SparringRoutine({ routine }: { routine: (typeof prearrangedSparr
     const [videoTime, setVideoTime] = useState(0);
     const videoRef = useRef<HTMLVideoElement>(null);
     const [playingRange, setPlayingRange] = useState<{ start: number; end: number } | null>(null);
+    const [videoOpen, setVideoOpen] = useState(false);
+    const handleVideoOpenChange = useCallback((open: boolean) => setVideoOpen(open), []);
 
-    if (routine.type === "one-step") return "TODO:";
+    if (routine.type === "one-step") return "TODO: 1 step";
 
     const moves = routine.sequence;
     const moveGroups = moves.reduce<Array<{ person: "attack" | "defence"; moves: SparringMove[] }>>((groups, move) => {
@@ -65,6 +67,7 @@ export function SparringRoutine({ routine }: { routine: (typeof prearrangedSparr
                     videoRef={videoRef}
                     videoUrl={routine.video}
                     videoTime={videoTime}
+                    onVideoOpenChange={handleVideoOpenChange}
                     onTimeUpdate={(time) => {
                         setVideoTime(time);
                         if (playingRange && time >= playingRange.end) {
@@ -93,7 +96,7 @@ export function SparringRoutine({ routine }: { routine: (typeof prearrangedSparr
                     const range = getMoveTimeRange(move);
                     if (!range) return null;
                     return {
-                        onSelect: () => playRange(range),
+                        onSelect: videoOpen ? () => playRange(range) : null,
                         active: videoTime >= range.start && videoTime <= range.end
                     };
                 });
@@ -158,35 +161,38 @@ function UserMessage({
     children: ReactNode[] | ReactNode;
     person: "attack" | "defence";
     withLabel?: boolean;
-    interactions?: Array<{ onSelect: () => void; active: boolean } | null>;
+    interactions?: Array<{ onSelect: (() => void) | null; active: boolean } | null>;
 }) {
     const childrenArray = Array.isArray(children) ? children : [children];
     const mappedChildren = childrenArray.map((child, index) => {
         const interaction = interactions?.[index];
+        const canSelect = interaction?.onSelect !== null && interaction?.onSelect !== undefined;
         return (
             <Bubble
                 key={index}
                 variant={person === "attack" ? "secondary" : "default"}
-                {...(interaction && {
+                {...(canSelect && {
                     role: "button",
                     tabIndex: 0,
                     "aria-pressed": interaction.active,
-                    "data-active": interaction.active,
-                    onClick: interaction.onSelect,
+                    onClick: () => interaction.onSelect?.(),
                     onKeyDown: (event: KeyboardEvent) => {
                         if (event.target !== event.currentTarget) return;
                         if (event.key === "Enter" || event.key === " ") {
                             event.preventDefault();
-                            interaction.onSelect();
+                            interaction.onSelect?.();
                         }
                     }
                 })}
+                data-active={interaction?.active}
                 className={cn(
                     interaction && [
-                        "cursor-pointer ring-2 ring-transparent ring-offset-2 ring-offset-background transition-[box-shadow,filter,transform] duration-150",
-                        "hover:ring-primary/40 hover:brightness-95 dark:hover:brightness-110 rounded-xl",
+                        canSelect && "cursor-pointer",
+                        "ring-2 ring-transparent ring-offset-2 ring-offset-background transition-[box-shadow,filter,transform] duration-150",
+                        canSelect && "hover:ring-primary/40 hover:brightness-95 dark:hover:brightness-110 rounded-xl",
                         "focus-visible:ring-primary",
-                        "border-2 border-transparent data-[active=true]:border-green-500",
+                        "border-2 border-transparent data-[active=true]:border-green-600 data-[active=true]:bg-green-500/10 data-[active=true]:ring-green-600 data-[active=true]:shadow-sm",
+                        "dark:data-[active=true]:border-green-400 dark:data-[active=true]:bg-green-400/10 dark:data-[active=true]:ring-green-400",
                         "motion-safe:active:scale-[0.99]"
                     ]
                 )}
@@ -217,12 +223,14 @@ function RoutineVideo({
     videoUrl,
     videoTime,
     attribution,
+    onVideoOpenChange,
     onTimeUpdate
 }: {
     videoRef: React.RefObject<HTMLVideoElement | null>;
     videoUrl: string;
     videoTime: number;
     attribution: SparringRoutine["source"];
+    onVideoOpenChange: (open: boolean) => void;
     onTimeUpdate: (time: number) => void;
 }) {
     useEffect(() => {
@@ -263,16 +271,24 @@ function RoutineVideo({
 
     useEffect(() => {
         if (!videoEl) return;
-        const onEnter = () => setIsPip(true);
-        const onLeave = () => setIsPip(false);
+        const onEnter = () => {
+            setIsPip(true);
+            onVideoOpenChange(true);
+        };
+        const onLeave = () => {
+            setIsPip(false);
+            onVideoOpenChange(false);
+        };
         videoEl.addEventListener("enterpictureinpicture", onEnter);
         videoEl.addEventListener("leavepictureinpicture", onLeave);
-        setIsPip(document.pictureInPictureElement === videoEl);
+        const isPipOpen = document.pictureInPictureElement === videoEl;
+        setIsPip(isPipOpen);
+        onVideoOpenChange(isPipOpen);
         return () => {
             videoEl.removeEventListener("enterpictureinpicture", onEnter);
             videoEl.removeEventListener("leavepictureinpicture", onLeave);
         };
-    }, [videoEl]);
+    }, [videoEl, onVideoOpenChange]);
 
     // Must run inside a user gesture (click) or requestPictureInPicture() rejects.
     const togglePip = useCallback(async () => {
@@ -297,8 +313,8 @@ function RoutineVideo({
     return (
         <>
             {pipSupported ? (
-                <>
-                    <Button variant="outline" aria-pressed={isPip} onClick={() => void togglePip()}>
+                <div className="relative w-full">
+                    <Button variant="outline" aria-pressed={isPip} onClick={() => void togglePip()} className="w-full">
                         <CircleFadingPlayIcon aria-hidden />
                         {isPip ? "Video playing in Picture-in-Picture" : "Open video in Picture-in-Picture"}
                     </Button>
@@ -306,15 +322,16 @@ function RoutineVideo({
                         ref={setVideoNode}
                         src={videoUrl}
                         preload="auto"
-                        className="fixed left-[-10000px] top-0 w-80"
+                        className="absolute top-0 left-0 h-full w-full opacity-0 pointer-events-none rounded-none"
                         onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
                     />
-                </>
+                </div>
             ) : (
                 <FloatingPanel
                     key={`${defaultWidth}x${defaultHeight}`}
                     defaultSize={{ width: defaultWidth, height: defaultHeight }}
                     defaultPosition={{ x: 20, y: 20 }}
+                    onOpenChange={(details) => onVideoOpenChange(details.open)}
                 >
                     <FloatingPanelTrigger asChild>
                         <Button variant="outline">

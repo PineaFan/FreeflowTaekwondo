@@ -23,7 +23,7 @@ export function Requirements({ beltSlug }: { beltSlug: BeltKey }) {
     const hasSparring = belt.requirements.sparring;
     const theoryForBelt = Object.hasOwn(theory, beltSlug) ? theory[beltSlug as keyof typeof theory] : undefined;
     const lineworkForBelt = Object.hasOwn(linework, beltSlug) ? linework[beltSlug as keyof typeof linework] : undefined;
-    const padworkForBelt = Object.hasOwn(padwork, beltSlug) ? padwork[beltSlug as keyof typeof padwork] : undefined;
+    const padworkForBelt = Object.hasOwn(padwork, beltSlug) ? padwork[beltSlug] : undefined;
     const powerTest = belt.requirements.powerTest;
     const { squads, seniorGradeTrainings: SGTs } = belt.requirements.minimum;
 
@@ -107,7 +107,7 @@ export function Requirements({ beltSlug }: { beltSlug: BeltKey }) {
                 {padworkForBelt && (
                     <RequirementCard
                         title="Padwork"
-                        description={`You will be asked to perform a set of ${plural(padworkForBelt.length, "technique")} against a pad.`}
+                        description={`You will be asked to perform ${padworkForBelt.moves.length > 1 ? "a set of" : ""} ${plural(padworkForBelt.moves.length, "technique")} against a pad.`}
                         image="/images/cards/padwork.jpg"
                         footer={[{ text: "Check Moves", link: "#padwork" }]}
                         belt={colour}

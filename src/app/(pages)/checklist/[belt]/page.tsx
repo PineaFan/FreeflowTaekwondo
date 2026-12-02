@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Requirements } from "./requirements";
 import PrearrangedSparring from "./prearranged-sparring/routine";
+import PadworkRoutine from "./padwork/routine";
 
 export default function GradingChecklist({ params }: { params: Promise<{ belt: string }> }) {
     return (
@@ -21,7 +22,7 @@ const stringToBelt = (beltSlug: string | null) => {
 };
 
 async function GradingChecklistContent({ params }: { params: Promise<{ belt: string }> }) {
-    const beltSlug = (await params).belt;
+    const beltSlug = (await params).belt as keyof typeof belts;
     const belt = stringToBelt(beltSlug);
     if (!belt) return redirect("/checklist");
     const nextBelt = stringToBelt(belt.next);
@@ -39,9 +40,10 @@ async function GradingChecklistContent({ params }: { params: Promise<{ belt: str
                     </p>
                 </div>
             </div>
-            <Requirements beltSlug={beltSlug as keyof typeof belts} />
+            <Requirements beltSlug={beltSlug} />
             <div className="w-full max-w-5xl mx-auto">
-                <PrearrangedSparring beltSlug={beltSlug as keyof typeof belts} />
+                <PrearrangedSparring beltSlug={beltSlug} />
+                <PadworkRoutine beltSlug={beltSlug} />
             </div>
         </div>
     );
