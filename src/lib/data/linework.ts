@@ -1,373 +1,119 @@
 import { type BeltKey } from "./belts";
 
+const stance = {
+    ws: "[Walking stance](stance://walking-stance)",
+    ls: "[L-stance](stance://l-stance)",
+}
+const reverse = "[reverse](special://reverse)";
+
+
 export const linework = {
     "white-junior": [
-        { direction: "Forwards", english: "Right walking stance obverse punch", korean: "Gunnon sogi-baro jirugi" },
-        { direction: "Backwards", english: "Walking stance obverse punch", korean: "Gunnon sogi-baro jirugi" },
-        {
-            direction: "Forwards",
-            english: "Left walking stance low outer forearm block",
-            korean: "Gunnon sogi-najunde bakat palmok makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance low outer forearm block",
-            korean: "Gunnon sogi-najunde bakat palmok makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Left walking stance middle inner forearm block",
-            korean: "Gunnon sogi-kaunde an palmok makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance middle inner forearm block",
-            korean: "Gunnon sogi-kaunde an palmok makgi"
-        }
+        { move: `${stance.ws} [punch](technique://punch)` },
+        { move: `${stance.ws} [punch](technique://punch)`, backwards: true },
+        { move: `${stance.ws} [low block](technique://outer-forearm-block?section=low)` },
+        { move: `${stance.ws} [low block](technique://outer-forearm-block?section=low)`, backwards: true },
+        { move: `${stance.ws} [middle block](technique://inner-forearm-block?section=middle)` },
+        { move: `${stance.ws} [middle block](technique://inner-forearm-block?section=middle)`, backwards: true }
     ],
     "purple-junior": [
-        {
-            direction: "Forwards",
-            english: "Left walking stance low knifehand block",
-            korean: "Gunnon sogi-najunde sonkal makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance low knifehand block",
-            korean: "Gunnon sogi-najunde sonkal makgi"
-        },
-        { direction: "Forwards", english: "Walking stance rising block", korean: "Gunnon sogi-chookyo makgi" },
-        { direction: "Backwards", english: "Walking stance rising block", korean: "Gunnon sogi-chookyo makgi" }
+        { move: `${stance.ws} [low knifehand block](technique://knifehand-block?section=low)` },
+        { move: `${stance.ws} [low knifehand block](technique://knifehand-block?section=low)`, backwards: true },
+        { move: `${stance.ws} [rising block](technique://outer-forearm-block?section=high)` },
+        { move: `${stance.ws} [rising block](technique://outer-forearm-block?section=high)`, backwards: true }
     ],
     "orange-junior": [
-        {
-            direction: "Forwards",
-            english: "Left walking stance rising block, reverse punch",
-            korean: "Gunnon sogi-chookyo makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Left walking stance rising block, reverse punch",
-            korean: "Gunnon sogi-chookyo makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Walking stance open fist, reverse punch",
-            korean: "Gunnon sogi-pyun joomuk bandae jirugi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance open fist, reverse punch",
-            korean: "Gunnon sogi-pyun joomuk bandae jirugi"
-        }
+        { move: `${stance.ws} [rising block](technique://outer-forearm-block?section=high), ${reverse} [punch](technique://punch)` },
+        { move: `${stance.ws} [rising block](technique://outer-forearm-block?section=high), ${reverse} [punch](technique://punch)`, backwards: true },
+        { move: `${stance.ws} [open fist](technique://open-fist), ${reverse} [punch](technique://punch)` },
+        { move: `${stance.ws} [open fist](technique://open-fist), ${reverse} [punch](technique://punch)`, backwards: true }
     ],
     "white-senior": [
-        { direction: "Forwards", english: "Right walking stance obverse punch", korean: "Gunnon sogi-baro jirugi" },
-        { direction: "Backwards", english: "Walking stance obverse punch", korean: "Gunnon sogi-baro jirugi" },
-        {
-            direction: "Forwards",
-            english: "Left walking stance low outer forearm block",
-            korean: "Gunnon sogi-najunde bakat palmok makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance low outer forearm block",
-            korean: "Gunnon sogi-najunde bakat palmok makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Left walking stance middle inner forearm block",
-            korean: "Gunnon sogi-kaunde an palmok makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance middle inner forearm block",
-            korean: "Gunnon sogi-kaunde an palmok makgi"
-        }
+        { move: `${stance.ws} [punch](technique://punch)` },
+        { move: `${stance.ws} [punch](technique://punch)`, backwards: true },
+        { move: `${stance.ws} [low block](technique://outer-forearm-block?section=low)` },
+        { move: `${stance.ws} [low block](technique://outer-forearm-block?section=low)`, backwards: true },
+        { move: `${stance.ws} [middle block](technique://inner-forearm-block?section=middle)` },
+        { move: `${stance.ws} [middle block](technique://inner-forearm-block?section=middle)`, backwards: true }
     ],
     "yellow-stripe": [
-        { direction: "Forwards", english: "Left L-stance knifehand strike", korean: "Niunja sogi-sonkal taerigi" },
-        {
-            direction: "Backwards",
-            english: "L-stance knifehand guarding block",
-            korean: "Niunja sogi-sonkal daebi makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Walking stance middle inner forearm block, reverse punch",
-            korean: "Gunnon sogi-kaunde an palmok, makgi, bandae jirugi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance low block, rising block",
-            korean: "Gunnon sogi-najunde makgi, chookyo makgi"
-        },
-        { direction: "Forwards", english: "L-stance twin forearm block", korean: "Niunja sogi-sang palmok makgi" },
-        {
-            direction: "Backward",
-            english: "Walking stance outer forearm low block, reverse punch",
-            korean: "Najunde baket palmok makgi, bandae jirugi"
-        }
+        { move: `${stance.ls} [knifehand strike](technique://knifehand-strike)` },
+        { move: `${stance.ls} [knifehand guarding block](technique://knifehand-guarding-block)`, backwards: true },
+        { move: `${stance.ws} [middle inner forearm block](technique://inner-forearm-block?section=middle), ${reverse} [punch](technique://punch)` },
+        { move: `${stance.ws} [low block](technique://outer-forearm-block?section=low), [continuous motion](motion://continuous) [rising block](technique://outer-forearm-block?section=high)`, backwards: true },
+        { move: `${stance.ws} [low block](technique://outer-forearm-block?section=low), ${reverse} [punch](technique://punch)` }
     ],
     "yellow-belt": [
-        {
-            direction: "Forwards",
-            english: "Right walking stance straight fingertip thrust",
-            korean: "Gunnon sogi-Sun sonkut tuligi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance middle side backfist",
-            korean: "Gunnon sogi-kaunde yop dung joomuk"
-        },
-        {
-            direction: "Forwards",
-            english: "Walking stance outer forearm wedging block",
-            korean: "Gunnon sogi-bakat palmok hechyo makgi."
-        },
-        { direction: "Forwards", english: "Front snap kick, double punch", korean: "Ap cha busigi, doo jirugi" },
-        { direction: "Forwards", english: "Side piercing kick", korean: "Yop cha jirugi" },
-        {
-            direction: "Backwards",
-            english: "Walking stance outer forearm high block, reverse middle punch",
-            korean: "Gunnon sogi-bakat palmok nopunde makgi, bandae jirugi"
-        },
-        { direction: "Forwards", english: "L-stance middle reverse punch", korean: "Niunja sogi-kounde bandae jirgi" },
-        {
-            direction: "Backwards",
-            english: "L-stance outer forearm inward block",
-            korean: "Niunja sogi-bakat polmock anaero makgi"
-        }
+        { move: `${stance.ws} [straight fingertip thrust](technique://straight-fingertip-thrust)` },
+        { move: `${stance.ws} [side backfist](technique://side-backfist)`, backwards: true },
+        { move: `${stance.ws} [wedging block](technique://wedging-block)` },
+        { move: `${stance.ws} [front snap kick](technique://front-snap-kick), [double punch](technique://punch?type=double)` },
+        { move: `${stance.ws} [side piercing kick](technique://side-piercing-kick)` },
+        { move: `${stance.ws} [rising block](technique://outer-forearm-block?section=high), ${reverse} [punch](technique://punch)`, backwards: true },
+        { move: `${stance.ls} [reverse punch](technique://punch?type=reverse)` },
+        { move: `${stance.ls} [outer forearm inward block](technique://outer-forearm-block?section=middle)`, backwards: true }
     ],
     "green-stripe": [
-        {
-            direction: "Forwards",
-            english: "Right turning kick, L-stance guarding block",
-            korean: "Dollyo chagi, niunja sogi-polmok daebi makgi"
-        },
-        { direction: "Backwards", english: "Fixed stance side punch", korean: "Gojong sogi-yop jirugi" },
-        { direction: "Forwards", english: "Walking stance circular block", korean: "Gunnon sogi-dollimyo makgi" },
-        {
-            direction: "Backwards",
-            english: "Back piercing kick, L-stance guarding block",
-            korean: "Dwit cha jirugi, niunja sogi-palmok daebi makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Bending stance, side kick, L-stance guarding block",
-            korean: "Guburyo junbi sogi A-yop chagi, niunja sogi-palmok daebi makgi"
-        },
-        { direction: "Backward", english: "L-stance twin knifehand block", korean: "Niunja sogi-sang sonkal makgi" }
+        { move: `${stance.ws} [turning kick](technique://turning-kick), ${stance.ls} [guarding block](technique://guarding-block)` },
+        { move: `${stance.ws} [side punch](technique://punch?side=side)`, backwards: true },
+        { move: `${stance.ws} [circular block](technique://circular-block)` },
+        { move: `${stance.ws} [back piercing kick](technique://back-piercing-kick), ${stance.ls} [guarding block](technique://guarding-block)`, backwards: true },
+        { move: `${stance.ws} [bending stance](stance://bending-stance), [side kick](technique://side-piercing-kick), ${stance.ls} [guarding block](technique://guarding-block)` },
+        { move: `${stance.ls} [twin knifehand block](technique://twin-knifehand-block)`, backwards: true }
     ],
     "green-belt": [
-        {
-            direction: "Forwards",
-            english: "Left walking stance palm high hooking block, hooking block, obverse punch",
-            korean: "Gunnon sogi, Sonbadak nopunde golcho makgi, golcho makgi, baro jirugi"
-        },
-        { direction: "Backwards", english: "L-stance palm upward block", korean: "Niunja sogi-Sonbadak ollyo makgi" },
-        {
-            direction: "Forwards",
-            english: "Walking stance X-fist pressing block, twin vertical punch",
-            korean: "Gunnon sogi-kyocha joomuk noollo makgi, Sang sewo jirugi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance double forearm high block",
-            korean: "Gunnon sogi-doo palmok nopunde makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Walking stance flat fingertip thrust",
-            korean: "Gunnon sogi-opun sonkut tulgi"
-        },
-        { direction: "Backward", english: "Walking stance double punch", korean: "Gunnon sogi-doo jirugi" },
-        {
-            direction: "Forwards",
-            english: "Walking stance twin upset punch",
-            korean: "Gunnnon sogi-sang dwijibo jirugi"
-        },
-        { direction: "Backwards", english: "L-stance side elbow thrust", korean: "Niunja sogi-yop palkup tulgi" }
+        { move: `${stance.ws} [palm high hooking block](technique://palm-high-hooking-block), [hooking block](technique://hooking-block), ${reverse} [punch](technique://punch)` },
+        { move: `${stance.ls} [palm upward block](technique://palm-upward-block)`, backwards: true },
+        { move: `${stance.ws} [X-fist pressing block](technique://x-fist-pressing-block), [twin vertical punch](technique://twin-vertical-punch)` },
+        { move: `${stance.ws} [double forearm high block](technique://double-forearm-high-block)`, backwards: true },
+        { move: `${stance.ws} [flat fingertip thrust](technique://flat-fingertip-thrust)` },
+        { move: `${stance.ws} [double punch](technique://punch?type=double)`, backwards: true },
+        { move: `${stance.ws} [twin upset punch](technique://twin-upset-punch)` },
+        { move: `${stance.ls} [side elbow thrust](technique://elbow-strike?type=side)`, backwards: true }
     ],
     "blue-stripe": [
-        {
-            direction: "Forwards",
-            english: "Left low stance palm pressing block",
-            korean: "Nachuo sogi-sonbadak noollo makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance sidefist side strike",
-            korean: "Niunja sogi-yop joomuk yop taerigi"
-        },
-        { direction: "Forwards", english: "Fixed stance U-shaped block", korean: "Gojong sogi-digutcha makgi" },
-        {
-            direction: "Backwards",
-            english: "Walking stance X-fist rising block",
-            korean: "Gunnon sogi-kyocha joomuk chookyo makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Walking stance reverse angle punch",
-            korean: "Gunnon sogi-bandae giokja jirugi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance reverse knifehand middle block",
-            korean: "Niunja sogi-sonkal dung kaunde makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "L-stance knifehand guarding block, footshift to Walking stance upper elbow strike",
-            korean: "Niunja sogi-sonkal daebi makgi, jajun bal, gunnon sogi-wi palkup taerigi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance double step, knifehand guarding block. (Change stance)",
-            korean: "Ibo omgyo didigi Niunja sogi-sonkal daebi makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Reverse turning kick, then perform an L-stance forearm guarding block",
-            korean: "Bandae dollyo chagi, niunja sogi-palmok daebi makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance arc hand high strike",
-            korean: "Gunnon sogi-bandalson nopunde taerigi"
-        }
+        { move: `[Low stance](stance://low-stance) [palm pressing block](technique://palm-pressing-block)` },
+        { move: `${stance.ls} [sidefist side strike](technique://sidefist-side-strike)`, backwards: true },
+        { move: `[Fixed stance](stance://fixed-stance) [U-shaped block](technique://u-shaped-block)` },
+        { move: `${stance.ws} [X-fist rising block](technique://x-fist-rising-block)`, backwards: true },
+        { move: `${stance.ws} [reverse angle punch](technique://reverse-angle-punch)` },
+        { move: `${stance.ls} [reverse knifehand middle block](technique://reverse-knifehand-block?section=middle)`, backwards: true },
+        { move: `${stance.ls} [knifehand guarding block](technique://knifehand-guarding-block), [footshift](motion://footshift) ${stance.ws} [upper elbow strike](technique://elbow-strike?section=high)` },
+        { move: `${stance.ls} [double step](motion://double-step), [knifehand guarding block](technique://knifehand-guarding-block)`, backwards: true },
+        { move: `[Reverse turning kick](technique://reverse-turning-kick), ${stance.ls} [forearm guarding block](technique://forearm-guarding-block)` },
+        { move: `${stance.ws} [arc hand high strike](technique://arc-hand-strike?section=high)`, backwards: true }
     ],
     "blue-belt": [
-        {
-            direction: "Forwards",
-            english: "Moving on left leg, sitting stance W-shape block",
-            korean: "Annun sogi-san makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance double forearm pushing block",
-            korean: "Niunja sogi-doo palmok miro makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Downward kick then perform an L-stance guarding block",
-            korean: "Naeryo chagi, niunja sogi-palmok daebi makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance low knifehand block, footshift, walking stance circular block",
-            korean: "Niunja sogi-najunde sonkal makgi, jajun bal, gunnon sogi-dollimyo makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Side kick, back kick, walking stance reverse punch, footshift, guarding block",
-            korean: "Yop cha Jirugi, Dwitcha Jirugi, gunnon sogi-bandae jirugi, jajun bal, palmok daebi makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance upset fingertip thrust",
-            korean: "Gunnon sogi-dwijibun sonkut tulgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Turning kick, reverse turning kick, walking stance reverse knifehand high reverse strike",
-            korean: "Guard Dollyo chagi, bandae dollyo chagi, gunnon sogi-sonkal dung nopunde taerigi, jajun bal, palmok daebi makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance side backfist and a low outer forearm block",
-            korean: "Niunja sogi-yop dung joomuk, najunde bakat palmok makgi"
-        }
+        { move: `[Sitting stance](stance://sitting-stance) [W-shape block](technique://w-shape-block), moving on the left leg` },
+        { move: `${stance.ls} [double forearm pushing block](technique://double-forearm-pushing-block)`, backwards: true },
+        { move: `[Downward kick](technique://downward-kick), ${stance.ls} [guarding block](technique://guarding-block)` },
+        { move: `${stance.ls} [low knifehand block](technique://knifehand-block?section=low), [footshift](motion://footshift) ${stance.ws} [circular block](technique://circular-block)`, backwards: true },
+        { move: `[Side kick](technique://side-piercing-kick), [back kick](technique://back-piercing-kick), ${stance.ws} ${reverse} [punch](technique://punch), [footshift](motion://footshift), [guarding block](technique://guarding-block)` },
+        { move: `${stance.ws} [upset fingertip thrust](technique://upset-fingertip-thrust)`, backwards: true },
+        { move: `[Turning kick](technique://turning-kick), [reverse turning kick](technique://reverse-turning-kick), ${stance.ws} [reverse knifehand high reverse strike](technique://reverse-knifehand-strike?section=high)` },
+        { move: `${stance.ls} [side backfist](technique://side-backfist) and [low outer forearm block](technique://outer-forearm-block?section=low)`, backwards: true }
     ],
     "red-stripe": [
-        {
-            direction: "Forwards",
-            english: "From right L-stance guarding block, front kick off front leg, turning kick off the back leg",
-            korean: "Ap cha busigi, dollyo chagi"
-        },
-        { direction: "Backwards", english: "L-stance upward punch", korean: "Niunja sogi-ollyo jirugi" },
-        {
-            direction: "Forwards",
-            english: "Front kick, side kick with the same leg",
-            korean: "Ap cha busigi, yop chagi"
-        },
-        {
-            direction: "Forwards",
-            english:
-                "Sliding into fixed stance side punch, then pull back into vertical stance downward knifehand strike",
-            korean: "Mikulgi-gojong sogi-yop jirugi, soojik sogi-naeryo sonkal taerigi"
-        },
-        {
-            direction: "Forwards",
-            english: "Walking stance punch, grab hand, release with side kick, perform an L-stance knifehand strike",
-            korean: "Gunnon sogi-baro jirugi, jappyolsol tae, yop chagi, niunja sogi-sonkal taerigi"
-        },
-        { direction: "Backwards", english: "L-stance obverse punch", korean: "Niunja sogi-baro jirugi" },
-        {
-            direction: "Forwards",
-            english:
-                "Front leg, hooking kick, side kick, then using back leg, crescent kick, side kick, L-stance guarding block",
-            korean: "Golcho chagi, yop chagi, bandal chagi, yop chagi, niunja sogi-palmok daebi makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Double step side kick. To change stance perform a single step",
-            korean: "Ibo omgyo didigi yop chagi"
-        },
-        {
-            direction: "Forwards",
-            english: "Double step turning kick. To change stance perform a single step",
-            korean: "Ibo omgyo didigi dollyo chagi"
-        }
+        { move: `${stance.ls} [guarding block](technique://guarding-block), [front kick](technique://front-snap-kick) off the front leg, [turning kick](technique://turning-kick) off the back leg` },
+        { move: `${stance.ls} [upward punch](technique://punch?section=high&type=upward)`, backwards: true },
+        { move: `[Front kick](technique://front-snap-kick), [side kick](technique://side-piercing-kick) with the same leg` },
+        { move: `[Fixed stance](stance://fixed-stance) [side punch](technique://punch?type=side), [pull back](motion://pull-back) into [vertical stance](stance://vertical-stance) [downward knifehand strike](technique://knifehand-strike?section=downward)` },
+        { move: `${stance.ws} [punch](technique://punch), [grab](motion://grab), [side kick](technique://side-piercing-kick), ${stance.ls} [knifehand strike](technique://knifehand-strike)` },
+        { move: `${stance.ls} [obverse punch](technique://punch?type=obverse)`, backwards: true },
+        { move: `[Hooking kick](technique://hooking-kick), [side kick](technique://side-piercing-kick) with front leg, [crescent kick](technique://crescent-kick), [side kick](technique://side-piercing-kick) with back leg, ${stance.ls} [guarding block](technique://guarding-block)` },
+        { move: `[Double step](motion://double-step) [side kick](technique://side-piercing-kick), [single step](motion://single-step) to change stance` },
+        { move: `[Double step](motion://double-step) [turning kick](technique://turning-kick), [single step](motion://single-step) to change stance` }
     ],
     "red-belt": [
-        {
-            direction: "Forwards",
-            english:
-                "Right L-stance guarding block, hooking kick, side kick off the front leg, reverse turning hooking, kick off the back leg",
-            korean: "Golcho chagi, yop chagi, bandae dollyo goro chagi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance knifehand high front strike bringing back hand in front of the head",
-            korean: "Gunnon sogi-sonkal nopunde ap taerigi"
-        },
-        {
-            direction: "Forwards",
-            english: "Flying side kick in a double stepping motion, knife hand guarding block",
-            korean: "Twimyo yop chagi, niunja sogi-sonkal daebi makgi"
-        },
-        {
-            direction: "Backwards",
-            english: "L-stance X-knifehand middle checking block",
-            korean: "Niunja sogi-kyocha sonkal momchau makgi"
-        },
-        {
-            direction: "Forwards",
-            english: "Turning kick, reverse turning kick, turning kick on the same leg",
-            korean: "Dollyo chagi, bandae dollyo chagi, dollyo chagi"
-        },
-        {
-            direction: "Backwards",
-            english: "Walking stance twin palm upward block",
-            korean: "Gunnon sogi-sang sonbadak ollyo makgi"
-        },
-        {
-            direction: "Forwards",
-            english:
-                "L-stance guarding block, double step hooking kick off the front leg. To change stance perform, a single step",
-            korean: "Ibo omgyo didigi, bandae dollyo goro chagi"
-        },
-        {
-            direction: "Backwards",
-            english: "Sitting stance middle front outer forearm block and then a high side backfist",
-            korean: "Annun sogi-kaunde ap bakat palmok makgi, nopunde yop dung joomuk"
-        },
-        {
-            direction: "Forwards",
-            english: "Front kick, downward kick on the same leg",
-            korean: "Ap cha busigi, naeryo chagi"
-        },
-        { direction: "Forwards", english: "Flying front kick off the back leg", korean: "Twimyo ap chagi" }
+        { move: `${stance.ls} [guarding block](technique://guarding-block), [hooking kick](technique://hooking-kick), [side kick](technique://side-piercing-kick) off the front leg, [reverse turning hooking kick](technique://reverse-turning-hooking-kick) off the back leg` },
+        { move: `${stance.ws} [knifehand high front strike](technique://knifehand-strike?section=high) bringing the back hand in front of the head`, backwards: true },
+        { move: `[Flying side kick](technique://flying-side-kick) in a [double stepping motion](motion://double-step), [knifehand guarding block](technique://knifehand-guarding-block)` },
+        { move: `${stance.ls} [X-knifehand middle checking block](technique://x-knifehand-checking-block?section=middle)`, backwards: true },
+        { move: `[Turning kick](technique://turning-kick), [reverse turning kick](technique://reverse-turning-kick), [turning kick](technique://turning-kick) on the same leg` },
+        { move: `${stance.ws} [twin palm upward block](technique://twin-palm-upward-block)`, backwards: true },
+        { move: `${stance.ls} [guarding block](technique://guarding-block), [double step](motion://double-step) [hooking kick](technique://hooking-kick) off the front leg, [single step](motion://single-step) to change stance` },
+        { move: `[Sitting stance](stance://sitting-stance) [middle front outer forearm block](technique://outer-forearm-block?section=middle), [high side backfist](technique://side-backfist?section=high)`, backwards: true },
+        { move: `[Front kick](technique://front-snap-kick), [downward kick](technique://downward-kick) on the same leg` },
+        { move: `[Flying front kick](technique://flying-front-kick) off the back leg` }
     ]
-} as const satisfies Partial<Record<BeltKey, { direction: string; english: string; korean: string }[]>>;
+} as const satisfies Partial<Record<BeltKey, { move: string; backwards?: boolean }[]>>;

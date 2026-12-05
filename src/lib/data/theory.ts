@@ -2,7 +2,7 @@ import { type BeltKey } from "./belts";
 
 type TheoryQuestion = {
     prompt: string;
-    answer?: string | string[];
+    answer?: string;
 };
 
 type Theory = {
@@ -44,7 +44,7 @@ export const theory = {
         questions: [
             {
                 prompt: "What are the tenets of Taekwondo?",
-                answer: ["Courtesy", "Integrity", "Perseverance", "Self control", "Indomitable spirit"]
+                answer: "Courtesy, Integrity, Perseverance, Self control, Indomitable spirit"
             },
             { prompt: "Low section", answer: "Najunde" },
             { prompt: "Middle section", answer: "Kaunde" },
@@ -94,7 +94,7 @@ export const theory = {
                     "I shall never misuse Taekwondo",
                     "I shall be a champion of freedom and justice",
                     "I shall build a more peaceful world"
-                ]
+                ].join("\n")
             }
         ],
         extra: [
@@ -208,7 +208,7 @@ export const theory = {
                     "I shall never misuse Taekwondo",
                     "I shall be a champion of freedom and justice",
                     "I shall build a more peaceful world"
-                ]
+                ].join("\n")
             }
         ]
     },
@@ -259,11 +259,11 @@ export const theory = {
             },
             {
                 prompt: "What two stances are in Chon-Ji? (In Korean)",
-                answer: ["Gunnun Sogi", "Niunja Sogi"]
+                answer: "Gunnun Sogi & Niunja Sogi"
             },
             {
                 prompt: "What two blocks are in Chon-Ji? (In Korean)",
-                answer: ["Bakat Palmok Najunde Makgi", "An Palmok Kaunde Makgi"]
+                answer: "Bakat Palmok Najunde Makgi & An Palmok Kaunde Makgi"
             },
             { prompt: "Step turning", answer: "Omgyo Didimyo Dolgi" }
         ]
@@ -281,7 +281,7 @@ export const theory = {
             { prompt: "Three step sparring", answer: "Sambo Matsoki" },
             {
                 prompt: "What does three step sparring improve?",
-                answer: ["Focus", "Distance", "Timing"]
+                answer: "Focus, Distance, and Timing"
             },
             { prompt: "Outer forearm middle block", answer: "Bakat Palmok Kaunde Makgi" },
             { prompt: "Outer forearm high block", answer: "Bakat Palmok Nopunde Makgi" },
@@ -313,11 +313,11 @@ export const theory = {
             },
             {
                 prompt: "Count from 1 to 10 in Korean",
-                answer: ["Hana", "Dool", "Set", "Net", "Dasot", "Yasot", "Ilgup", "Yudul", "Ahop", "Yul"]
+                answer: "Hana, Dool, Set, Net, Dasot, Yasot, Ilgup, Yudul, Ahop, Yul"
             },
             {
                 prompt: "Count from 10 to 50 in Korean, in multiples of 10",
-                answer: ["Yul", "Sumul", "Surhun", "Mahun", "Swin"]
+                answer: "Yul, Sumul, Surhun, Mahun, Swin"
             },
             {
                 prompt: "When can punches and strikes be used?",
@@ -408,7 +408,7 @@ export const theory = {
             },
             {
                 prompt: "What are the components of the theory of power",
-                answer: ["Reaction force", "Concentration", "Equilibrium", "Breath control", "Mass", "Speed"]
+                answer: "Reaction force, Concentration, Equilibrium, Breath control, Mass, and Speed"
             }
         ],
         extra: [
@@ -495,7 +495,7 @@ export const theory = {
             { prompt: "Two step sparring", answer: "Ibo Matsoki" },
             {
                 prompt: "What does two step sparring improve?",
-                answer: ["Focus", "Distance", "Timing"]
+                answer: "Focus, Distance, and Timing"
             }
         ],
         extra: [
@@ -672,7 +672,7 @@ export const theory = {
                     "All movements must begin with a backward motion with few exceptions",
                     "To create a sine wave during the motion by utilising the knee spring",
                     "Exhale briefly at the moment of each contact, except during connecting motion"
-                ]
+                ].join("\n")
             }
         ],
         extra: [

@@ -1,4 +1,3 @@
-// app/schedule.ics/route.ts
 import type { NextRequest } from "next/server";
 import { buildIcs, type Filter } from "@/lib/ics";
 import { classTypes, sessions, venues } from "@/lib/data/classes";

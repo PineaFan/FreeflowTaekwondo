@@ -21,8 +21,8 @@ export default function PadworkRoutine({ beltSlug }: { beltSlug: BeltKey }) {
                             {index < padworkRoutine.moves.length - 1 ? ", " : "."}
                         </span>
                     ))}</div>
-                {padworkRoutine.isFreestyle && <p className="m-0 italic">This is a freestyle routine, so you'll be moving around until the padholder shows the pad.</p>}
                 {padworkRoutine.note && <p className="m-0">{padworkRoutine.note}</p>}
+                {padworkRoutine.isFreestyle && <p className="m-0 italic">This is a freestyle routine, so you'll be moving around until the padholder shows the pad.</p>}
             </div>
         </div>
     );

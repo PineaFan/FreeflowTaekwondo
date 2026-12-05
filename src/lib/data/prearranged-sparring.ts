@@ -135,7 +135,7 @@ export const prearrangedSparring = {
                 type: "attack",
                 move: "Stepping forwards on your left leg, perform a [walking stance](stance://walking-stance?side=left) [middle punch](technique://punch?section=middle) with the left hand.",
                 timestamp: [52 * FPS30, 93 * FPS30]
-            },
+        },
             {
                 type: "defence",
                 move: "Step back on your left leg into a [walking stance](stance://walking-stance?side=right) and perform a [middle block](technique://inner-forearm-block?section=middle) with the right arm.",
@@ -314,7 +314,7 @@ export const prearrangedSparring = {
             },
             {
                 type: "defence",
-                move: "Step back on your right leg into an [L-stance](stance://l-stance?side=right) and perform a [middle knifehand guarding block](technique://knifehand-guarding-block?section=middle)."
+                move: "Step back on your right leg into an [L-stance](stance://l-stance?side=right) and perform a [knifehand guarding block](technique://knifehand-guarding-block)."
             },
             {
                 type: "attack",
@@ -322,7 +322,7 @@ export const prearrangedSparring = {
             },
             {
                 type: "defence",
-                move: "Step back on your left leg into an [L-stance](stance://l-stance?side=left) and perform a [middle knifehand guarding block](technique://knifehand-guarding-block?section=middle)."
+                move: "Step back on your left leg into an [L-stance](stance://l-stance?side=left) and perform a [knifehand guarding block](technique://knifehand-guarding-block)."
             },
             {
                 type: "attack",
@@ -330,7 +330,7 @@ export const prearrangedSparring = {
             },
             {
                 type: "defence",
-                move: "Step back on your right leg into an [L-stance](stance://l-stance?side=right) and perform a [middle knifehand guarding block](technique://knifehand-guarding-block?section=middle)."
+                move: "Step back on your right leg into an [L-stance](stance://l-stance?side=right) and perform a [knifehand guarding block](technique://knifehand-guarding-block)."
             },
             {
                 type: "counter",

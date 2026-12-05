@@ -42,7 +42,7 @@ export function Requirements({ beltSlug }: { beltSlug: BeltKey }) {
                     {SGTs ? <DottedRow label="Senior Grades">{plural(SGTs, "SGT")}</DottedRow> : null}
                     <DottedRow label="Suit">Full white dobok</DottedRow>
                     {hasSparring && <DottedRow label="Sparring">Full sparring kit</DottedRow>}
-                    <DottedRow label="Belt">{belt.name} belt</DottedRow>
+                    <DottedRow label="Belt">{belt.name}</DottedRow>
                 </RequirementCard>
                 {hasPatterns && (
                     <RequirementCard
@@ -202,7 +202,7 @@ function RequirementCard({
             </CardHeader>
             <CardContent className="mb-auto">{children}</CardContent>
             {footer && (
-                <CardFooter className="justify-end p-2">
+                <CardFooter className="justify-end p-2 gap-2">
                     {footer.map((footerItem, index) => (
                         <Link href={footerItem.link} key={index}>
                             <BeltButton size="lg" belt={belt}>
