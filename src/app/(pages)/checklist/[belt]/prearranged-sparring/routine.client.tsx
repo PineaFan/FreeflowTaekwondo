@@ -15,26 +15,18 @@ import {
 } from "@/components/ui/floating-panel";
 import { Marker, MarkerContent } from "@/components/ui/marker";
 import { Message, MessageAvatar, MessageContent, MessageGroup, MessageHeader } from "@/components/ui/message";
-import {
-    videoAttribution,
-    type prearrangedSparring,
-    type SparringKey,
-    type SparringMove,
-    type SparringRoutine
-} from "@/lib/data/prearranged-sparring";
-import { MoveElements } from "@/lib/moves";
+import { type SparringRoutine, videoAttribution, type SparringMove } from "@/lib/data/prearranged-sparring";
+import { MoveElements } from "@/components/moves";
 import { cn } from "cn";
 import { CircleFadingPlayIcon, GripIcon, ShieldIcon, SwordsIcon, XIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
-export function SparringRoutine({ routine }: { routine: (typeof prearrangedSparring)[SparringKey] }) {
+export function SparringRoutineRenderer({ routine }: { routine: SparringRoutine }) {
     const [videoTime, setVideoTime] = useState(0);
     const videoRef = useRef<HTMLVideoElement>(null);
     const [playingRange, setPlayingRange] = useState<{ start: number; end: number } | null>(null);
     const [videoOpen, setVideoOpen] = useState(false);
     const handleVideoOpenChange = useCallback((open: boolean) => setVideoOpen(open), []);
-
-    if (routine.type === "one-step") return "TODO: 1 step";
 
     const moves = routine.sequence;
     const moveGroups = moves.reduce<Array<{ person: "attack" | "defence"; moves: SparringMove[] }>>((groups, move) => {

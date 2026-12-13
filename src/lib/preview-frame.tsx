@@ -182,6 +182,7 @@ export const usePopupContainer = (
     if (!(tracked && fragmentRefs)) {
       return;
     }
+    const pendingReleases = left.current;
     let held: ReturnType<typeof holdLocale> | undefined;
     const sync = () => {
       const source = parentOf(fragment.current);
@@ -194,7 +195,7 @@ export const usePopupContainer = (
       if (held && held.el === next?.el) {
         held.release();
       } else if (held) {
-        left.current.push(held.release);
+        pendingReleases.push(held.release);
       }
       held = next;
       setHolder(next?.el ?? null);
@@ -204,8 +205,8 @@ export const usePopupContainer = (
     return () => {
       stop();
       held?.release();
-      for (const release of left.current.splice(0)) {
-        release();
+      for (const release of pendingReleases.splice(0)) {
+          release();
       }
       setHolder(null);
     };
@@ -222,13 +223,8 @@ export const usePopupContainer = (
     fragment.current = instance as FragmentHandle | null;
   }, []);
   const withSource = useCallback(
-    (node: ReactNode) =>
-      createElement(
-        Fragment,
-        fragmentRefs ? ({ ref: setFragment } as object) : null,
-        node
-      ),
-    [setFragment]
+      (node: ReactNode) => createElement(Fragment, fragmentRefs ? { ref: setFragment } : null, node),
+      [setFragment]
   );
 
   let container: PopupContainer = own;

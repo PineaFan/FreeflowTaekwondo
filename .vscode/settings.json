@@ -28,5 +28,9 @@
         "titleBar.inactiveBackground": "#27aef599",
         "titleBar.inactiveForeground": "#15202b99"
     },
-    "peacock.color": "#27AEF5"
+    "peacock.color": "#27AEF5",
+    "cSpell.words": [
+        "padholder",
+        "Taekwondo"
+    ]
 }

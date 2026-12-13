@@ -22,7 +22,7 @@ export function Requirements({ beltSlug }: { beltSlug: BeltKey }) {
     const prearrangedSparringSteps = belt.requirements.prearrangedSparring[0]?.[0]?.[0] || null;
     const hasSparring = belt.requirements.sparring;
     const theoryForBelt = Object.hasOwn(theory, beltSlug) ? theory[beltSlug as keyof typeof theory] : undefined;
-    const lineworkForBelt = Object.hasOwn(linework, beltSlug) ? linework[beltSlug as keyof typeof linework] : undefined;
+    const lineworkForBelt = Object.hasOwn(linework, beltSlug) ? linework[beltSlug] : undefined;
     const padworkForBelt = Object.hasOwn(padwork, beltSlug) ? padwork[beltSlug] : undefined;
     const powerTest = belt.requirements.powerTest;
     const { squads, seniorGradeTrainings: SGTs } = belt.requirements.minimum;

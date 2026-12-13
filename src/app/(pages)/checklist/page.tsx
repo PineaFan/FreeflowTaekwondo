@@ -81,3 +81,8 @@ export default function ChecklistPage() {
         </div>
     );
 }
+
+export const metadata = {
+    title: "Grading Checklist",
+    description: "Select your current belt to see what's on your next grading."
+};

@@ -1,6 +1,6 @@
 import { type BeltKey } from "./belts";
 
-type TheoryQuestion = {
+export type TheoryQuestion = {
     prompt: string;
     answer?: string;
 };
@@ -13,7 +13,7 @@ type Theory = {
     extra?: TheoryQuestion[];
 };
 
-export const theory = {
+export const theory: Partial<Record<BeltKey, Theory>> = {
     "white-junior": {
         images: ["white-junior-main"],
         name: "Junior White belt",
@@ -793,4 +793,4 @@ export const theory = {
             }
         ]
     }
-} as const satisfies Partial<Record<BeltKey, Theory>>;
+};

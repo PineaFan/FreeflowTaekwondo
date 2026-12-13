@@ -6,8 +6,7 @@ const stance = {
 }
 const reverse = "[reverse](special://reverse)";
 
-
-export const linework = {
+export const linework: Partial<Record<BeltKey, { move: string; backwards?: boolean }[]>> = {
     "white-junior": [
         { move: `${stance.ws} [punch](technique://punch)` },
         { move: `${stance.ws} [punch](technique://punch)`, backwards: true },
@@ -116,4 +115,4 @@ export const linework = {
         { move: `[Front kick](technique://front-snap-kick), [downward kick](technique://downward-kick) on the same leg` },
         { move: `[Flying front kick](technique://flying-front-kick) off the back leg` }
     ]
-} as const satisfies Partial<Record<BeltKey, { move: string; backwards?: boolean }[]>>;
+} as const;

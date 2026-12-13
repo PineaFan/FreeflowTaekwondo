@@ -8,7 +8,6 @@ export default function Home() {
     return (
         <main className="flex flex-col gap-2 items-center">
             <HeroSection />
-            [Search bar here]
             <div className="w-full max-w-400 px-4">
                 <AboutSection />
                 <div className="w-full max-w-5xl mx-auto">
